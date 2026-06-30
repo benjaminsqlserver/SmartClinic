@@ -2,24 +2,52 @@
 
 <RadzenComponents />
 
-<RadzenLayout style="background: url('images/login.jpg'); background-size: cover;">
+<RadzenLayout class="sc-login-layout">
     <RadzenBody>
         <RadzenStack JustifyContent="Radzen.JustifyContent.Center" Class="rz-mx-auto rz-p-4" Style="max-width: 1440px; height: 100%;">
-            <RadzenCard class="rz-shadow-3 rz-border-radius-4" style="padding: 0; overflow: hidden; background-color: var(--rz-base-background-color);">
+            <RadzenCard class="rz-shadow-3 rz-border-radius-4 sc-login-card" style="padding: 0; overflow: hidden; background-color: var(--rz-base-background-color);">
                 <RadzenRow Gap="0">
-                    <RadzenColumn Size="12" SizeSM="6" Class="rz-background-color-primary rz-p-12" style="background-image: radial-gradient(circle at 4rem 4rem, var(--rz-primary) 0%, var(--rz-primary-darker) 80%); position: relative;">
-                        <RadzenImage Path="images/logo-login.png" style="width: 120px"></RadzenImage>
-                        <RadzenText Text="Welcome!" TextStyle="Radzen.Blazor.TextStyle.H2" class="rz-mt-4 rz-mt-md-12 rz-pt-0 rz-pt-md-12 rz-mb-6 rz-color-on-primary rz-display-none rz-display-sm-block" />
-                        <RadzenText TextStyle="Radzen.Blazor.TextStyle.Body1" class="rz-mb-12 rz-pb-0 rz-pb-md-12 rz-color-on-primary rz-display-none rz-display-sm-block">
-                            Fill in your login credentials to proceed.
-                        </RadzenText>
+                    <RadzenColumn Size="12" SizeSM="6" Class="rz-p-12 sc-login-brand-panel" style="position: relative;">
+                        <!-- Decorative medical motif (cross watermark + animated heartbeat line) -->
+                        <div class="sc-cross-watermark" aria-hidden="true"></div>
+                        <div class="sc-login-brand-content">
+                            <div class="sc-logo-badge">
+                                <RadzenImage Path="images/logo-login.png" style="width: 64px" AlternateText="SmartClinic logo" />
+                            </div>
+                            <RadzenText Text="SmartClinic" TextStyle="Radzen.Blazor.TextStyle.H2" class="rz-mt-4 rz-mb-2 rz-color-on-primary rz-display-none rz-display-sm-block" />
+                            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="Radzen.AlignItems.Center" Gap="0.5rem" class="rz-mb-6 rz-display-none rz-display-sm-block">
+                                <RadzenIcon Icon="health_and_safety" class="rz-color-on-primary" />
+                                <RadzenText Text="Secure Patient Care Portal" TextStyle="Radzen.Blazor.TextStyle.Subtitle2" class="rz-color-on-primary" Style="display:inline; margin-inline-start:0.5rem; vertical-align:middle;" />
+                            </RadzenStack>
+                            <RadzenText TextStyle="Radzen.Blazor.TextStyle.Body1" class="rz-mb-8 rz-color-on-primary rz-display-none rz-display-sm-block">
+                                Sign in to access patient records, appointments, and clinical workflows — all in one secure place.
+                            </RadzenText>
+
+                            <!-- Animated heartbeat / ECG pulse line -->
+                            <div class="sc-heartbeat-wrap rz-display-none rz-display-sm-block" aria-hidden="true">
+                                <svg class="sc-heartbeat-svg" viewBox="0 0 300 60" preserveAspectRatio="none">
+                                    <polyline class="sc-heartbeat-line" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        points="0,30 40,30 55,10 70,50 85,30 110,30 120,18 130,30 300,30" />
+                                </svg>
+                            </div>
+
+                            <!-- Trust / compliance badges -->
+                            <RadzenStack Orientation="Orientation.Horizontal" Wrap="FlexWrap.Wrap" Gap="0.5rem" class="rz-mt-8 rz-display-none rz-display-sm-block">
+                                <RadzenBadge BadgeStyle="BadgeStyle.Light" Variant="Radzen.Variant.Outlined" Text="HIPAA-aware design" class="sc-trust-badge" />
+                                <RadzenBadge BadgeStyle="BadgeStyle.Light" Variant="Radzen.Variant.Outlined" Text="Encrypted in transit" class="sc-trust-badge" />
+                                <RadzenBadge BadgeStyle="BadgeStyle.Light" Variant="Radzen.Variant.Outlined" Text="Role-based access" class="sc-trust-badge" />
+                            </RadzenStack>
+                        </div>
                     </RadzenColumn>
                     <RadzenColumn Size="12" SizeSM="6" class="rz-p-12">
                         @Body
                     </RadzenColumn>
                 </RadzenRow>
             </RadzenCard>
-            <RadzenText Text="SmartClinic.Server v1.0.0, Copyright Ⓒ 2026" TextStyle="Radzen.Blazor.TextStyle.Caption" TextAlign="Radzen.TextAlign.Center" Style="width: 100%; margin-top: 20px" TagName="Radzen.Blazor.TagName.P"/>
+            <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="Radzen.JustifyContent.Center" AlignItems="Radzen.AlignItems.Center" Gap="0.35rem" class="rz-mt-5">
+                <RadzenIcon Icon="lock" class="rz-color-base-600" Style="font-size:0.95rem;" />
+                <RadzenText Text="SmartClinic.Server v1.0.0 · Your data is encrypted and access is logged for security · Copyright Ⓒ 2026" TextStyle="Radzen.Blazor.TextStyle.Caption" TagName="Radzen.Blazor.TagName.P" Style="margin:0;" />
+            </RadzenStack>
         </RadzenStack>
     </RadzenBody>
 </RadzenLayout>
