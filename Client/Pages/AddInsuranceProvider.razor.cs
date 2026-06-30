@@ -10,7 +10,7 @@ using Radzen.Blazor;
 
 namespace SmartClinic.Client.Pages
 {
-    public partial class ResetPassword
+    public partial class AddInsuranceProvider
     {
         [Inject]
         protected IJSRuntime JSRuntime { get; set; }
@@ -29,42 +29,39 @@ namespace SmartClinic.Client.Pages
 
         [Inject]
         protected NotificationService NotificationService { get; set; }
-
-        protected SmartClinic.Server.Models.ApplicationUser user;
-        protected bool isBusy;
-        protected bool errorVisible;
-        protected string error;
-
         [Inject]
-        protected SecurityService Security { get; set; }
+        public SmartClinicDBService SmartClinicDBService { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
-            user = new SmartClinic.Server.Models.ApplicationUser();
+            insuranceProvider = new SmartClinic.Server.Models.SmartClinicDB.InsuranceProvider();
         }
+        protected bool errorVisible;
+        protected SmartClinic.Server.Models.SmartClinicDB.InsuranceProvider insuranceProvider;
 
         protected async Task FormSubmit()
         {
             try
             {
-                isBusy = true;
-
-                await Security.ResetPassword(user.Email);
-
-                DialogService.Close(true);
+                var result = await SmartClinicDBService.CreateInsuranceProvider(insuranceProvider);
+                DialogService.Close(insuranceProvider);
             }
             catch (Exception ex)
             {
                 errorVisible = true;
-                error = ex.Message;
             }
-
-            isBusy = false;
         }
 
-        protected async Task CancelClick()
+        protected async Task CancelButtonClick(MouseEventArgs args)
         {
-            DialogService.Close(false);
+            DialogService.Close(null);
         }
+
+
+        protected bool hasChanges = false;
+        protected bool canEdit = true;
+
+        [Inject]
+        protected SecurityService Security { get; set; }
     }
 }

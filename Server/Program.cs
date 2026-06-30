@@ -28,6 +28,16 @@ builder.Services.AddControllers().AddOData(opt =>
 {
     var oDataBuilderSmartClinicDB = new ODataConventionModelBuilder();
     oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.HepzibenApp>("HepzibenApps");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.BloodGroup>("BloodGroups");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.Country>("Countries");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.EmergencyContactRelationship>("EmergencyContactRelationships");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.Genotype>("Genotypes");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.Gender>("Genders");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.InsuranceProvider>("InsuranceProviders");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.MaritalStatus>("MaritalStatuses");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.Occupation>("Occupations");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.Patient>("Patients");
+    oDataBuilderSmartClinicDB.EntitySet<SmartClinic.Server.Models.SmartClinicDB.State>("States");
     opt.AddRouteComponents("odata/SmartClinicDB", oDataBuilderSmartClinicDB.GetEdmModel()).Count().Filter().OrderBy().Expand().Select().SetMaxTop(null).TimeZone = TimeZoneInfo.Utc;
 });
 builder.Services.AddScoped<SmartClinic.Client.SmartClinicDBService>();

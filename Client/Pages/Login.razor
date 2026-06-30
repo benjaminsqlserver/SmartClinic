@@ -1,26 +1,16 @@
 @layout LoginLayout
 @page "/login"
 
-<PageTitle>Sign in · SmartClinic</PageTitle>
-<RadzenStack Orientation="Orientation.Horizontal" AlignItems="Radzen.AlignItems.Center" Gap="0.5rem" class="rz-mb-1">
-    <RadzenIcon Icon="medical_services" class="rz-color-primary" Style="font-size:1.75rem;" />
-    <RadzenText Text="Sign in to SmartClinic" TextStyle="Radzen.Blazor.TextStyle.H5" class="rz-mb-0" TagName="Radzen.Blazor.TagName.H2" />
-</RadzenStack>
-<RadzenText Text="Enter your clinic credentials to continue." TextStyle="Radzen.Blazor.TextStyle.Body2" class="rz-mb-4 rz-color-base-700" />
+<PageTitle>Login</PageTitle>
+<RadzenText Text="Login" TextStyle="Radzen.Blazor.TextStyle.H5" class="mb-4" TagName="Radzen.Blazor.TagName.H2" />
 <RadzenRow>
     <RadzenColumn SizeMD="12">
         <RadzenTemplateForm Action="@($"account/login?redirectUrl={redirectUrl}")" Data="@("login")"
             Method="post">
             <RadzenAlert Shade="Radzen.Shade.Lighter" Variant="Radzen.Variant.Flat" Size="Radzen.AlertSize.Small" AlertStyle="Radzen.AlertStyle.Danger" Visible="@errorVisible">@error</RadzenAlert>
             <RadzenAlert Shade="Radzen.Shade.Lighter" Variant="Radzen.Variant.Flat" Size="Radzen.AlertSize.Small" AlertStyle="Radzen.AlertStyle.Info" Visible="@infoVisible">@info</RadzenAlert>
-            <RadzenLogin AllowResetPassword="true" AllowRegister="true" 
-                    ResetPassword="@ResetPassword"
-                    Register="@Register"
+            <RadzenLogin AllowResetPassword="false" AllowRegister="false" 
             />
         </RadzenTemplateForm>
     </RadzenColumn>
 </RadzenRow>
-<RadzenStack Orientation="Orientation.Horizontal" AlignItems="Radzen.AlignItems.Center" Gap="0.4rem" class="rz-mt-6">
-    <RadzenIcon Icon="verified_user" class="rz-color-base-600" Style="font-size:1rem;" />
-    <RadzenText Text="Only authorized clinical and administrative staff should access this system." TextStyle="Radzen.Blazor.TextStyle.Caption" class="rz-color-base-600" Style="margin:0;" />
-</RadzenStack>
