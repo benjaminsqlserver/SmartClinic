@@ -10,7 +10,7 @@ using Radzen.Blazor;
 
 namespace SmartClinic.Client.Pages
 {
-    public partial class RegisterApplicationUser
+    public partial class AddBloodGroup
     {
         [Inject]
         protected IJSRuntime JSRuntime { get; set; }
@@ -29,42 +29,39 @@ namespace SmartClinic.Client.Pages
 
         [Inject]
         protected NotificationService NotificationService { get; set; }
-
-        protected SmartClinic.Server.Models.ApplicationUser user;
-        protected bool isBusy;
-        protected bool errorVisible;
-        protected string error;
-
         [Inject]
-        protected SecurityService Security { get; set; }
+        public SmartClinicDBService SmartClinicDBService { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
-            user = new SmartClinic.Server.Models.ApplicationUser();
+            bloodGroup = new SmartClinic.Server.Models.SmartClinicDB.BloodGroup();
         }
+        protected bool errorVisible;
+        protected SmartClinic.Server.Models.SmartClinicDB.BloodGroup bloodGroup;
 
         protected async Task FormSubmit()
         {
             try
             {
-                isBusy = true;
-
-                await Security.Register(user.Email, user.Password);
-
-                DialogService.Close(true);
+                var result = await SmartClinicDBService.CreateBloodGroup(bloodGroup);
+                DialogService.Close(bloodGroup);
             }
             catch (Exception ex)
             {
                 errorVisible = true;
-                error = ex.Message;
             }
-
-            isBusy = false;
         }
 
-        protected async Task CancelClick()
+        protected async Task CancelButtonClick(MouseEventArgs args)
         {
-            DialogService.Close(false);
+            DialogService.Close(null);
         }
+
+
+        protected bool hasChanges = false;
+        protected bool canEdit = true;
+
+        [Inject]
+        protected SecurityService Security { get; set; }
     }
 }

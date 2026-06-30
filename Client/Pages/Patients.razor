@@ -1,0 +1,79 @@
+@page "/patients" 
+
+@attribute [Authorize]
+
+<PageTitle>Patients</PageTitle>
+<RadzenStack>
+    <RadzenRow AlignItems="AlignItems.Center">
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenText Text="Patients" TextStyle="TextStyle.H3" TagName="TagName.H1" style="margin: 0" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" SizeMD="6">
+            <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" JustifyContent="JustifyContent.End" Gap="0.5rem">
+                <RadzenSplitButton Icon="get_app" Text="Export" Click="@ExportClick" Variant="Variant.Flat" Shade="Shade.Lighter">
+                    <RadzenSplitButtonItem Text="Excel" Value="xlsx" />
+                    <RadzenSplitButtonItem Text="CSV" Value="csv" />
+                </RadzenSplitButton>
+                <RadzenButton Icon="add_circle_outline" Text="Add" Click="@AddButtonClick" Variant="Variant.Flat" />
+            </RadzenStack>
+        </RadzenColumn>
+    </RadzenRow>
+    <RadzenTextBox Placeholder="Search by name, phone, email, patient number..." style="display: block; width: 100%" @oninput="@Search" aria-label="Search patients" />
+    <RadzenRow>
+        <RadzenColumn SizeMD=12>
+            <RadzenDataGrid @ref="grid0" ColumnWidth="200px" AllowFiltering="true" AllowPaging="true" AllowSorting="true" ShowPagingSummary="true" PageSizeOptions=@([5, 10, 20, 30]) AllowColumnResize="true"
+                            Data="@(patients)" LoadData="@Grid0LoadData" Count="@count" TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" RowDoubleClick="@EditRow">
+                <Columns>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Filterable="false" Sortable="false" Width="70px" Title="Photo">
+                        <Template Context="patient">
+                            @if (!string.IsNullOrEmpty(patient.PatientPhoto))
+                            {
+                                <RadzenImage Path="@patient.PatientPhoto" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <RadzenIcon Icon="person" style="font-size: 2rem; opacity: 0.4;" />
+                            }
+                        </Template>
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="PatientNumber" Title="Patient No.">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="FirstName" Title="First Name">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="LastName" Title="Last Name">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="DateOfBirth" Title="Date Of Birth" FormatString="{0:dd/MM/yyyy}">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="Gender.Name" Title="Gender">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="BloodGroup.Name" Title="Blood Group">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="PhoneNumber" Title="Phone Number">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="Email" Title="Email">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="City" Title="City">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="State.Name" Title="State">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Property="HasInsurance" Title="Has Insurance">
+                    </RadzenDataGridColumn>
+                    <RadzenDataGridColumn TItem="SmartClinic.Server.Models.SmartClinicDB.Patient" Filterable="false" Sortable="false" Width="100px" TextAlign="TextAlign.Center" Title="Actions">
+                        <Template Context="patient">
+                            <RadzenStack Orientation="Orientation.Horizontal" Gap="0.25rem" JustifyContent="JustifyContent.Center">
+                                <RadzenButton ButtonStyle="ButtonStyle.Light" Icon="edit" Size="ButtonSize.Medium"
+                                              Shade="Shade.Lighter" Variant="Variant.Flat"
+                                              Click=@(args => EditButtonClick(args, patient)) @onclick:stopPropagation="true" />
+                                <RadzenButton ButtonStyle="ButtonStyle.Danger" Icon="delete" Size="ButtonSize.Medium"
+                                              Shade="Shade.Lighter" Variant="Variant.Flat"
+                                              Click=@(args => GridDeleteButtonClick(args, patient)) @onclick:stopPropagation="true" />
+                            </RadzenStack>
+                        </Template>
+                    </RadzenDataGridColumn>
+                </Columns>
+
+            </RadzenDataGrid>
+
+        </RadzenColumn>
+    </RadzenRow>
+</RadzenStack>
